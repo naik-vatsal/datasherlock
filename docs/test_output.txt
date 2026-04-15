@@ -1,0 +1,40 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-9.0.3, pluggy-1.6.0 -- C:\Users\Vatsal\Downloads\datasherlock\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Vatsal\Downloads\datasherlock
+plugins: anyio-4.13.0
+collecting ... collected 21 items
+
+tests/test_system.py::TestAnomalyDetectorTool::test_all_columns_mode PASSED [  4%]
+tests/test_system.py::TestAnomalyDetectorTool::test_detects_missing_value PASSED [  9%]
+tests/test_system.py::TestAnomalyDetectorTool::test_detects_outlier PASSED [ 14%]
+tests/test_system.py::TestAnomalyDetectorTool::test_invalid_column_returns_error PASSED [ 19%]
+tests/test_system.py::TestAnomalyDetectorTool::test_summary_structure PASSED [ 23%]
+tests/test_system.py::TestRLFeedback::test_composite_bounded PASSED      [ 28%]
+tests/test_system.py::TestRLFeedback::test_improvement_hint_returns_string PASSED [ 33%]
+tests/test_system.py::TestRLFeedback::test_no_hint_for_unknown_agent PASSED [ 38%]
+tests/test_system.py::TestRLFeedback::test_score_actionability PASSED    [ 42%]
+tests/test_system.py::TestRLFeedback::test_score_completeness_data_cleaner PASSED [ 47%]
+tests/test_system.py::TestRLFeedback::test_score_specificity_with_numbers PASSED [ 52%]
+tests/test_system.py::TestAgentConfiguration::test_agent_roles_set PASSED [ 57%]
+tests/test_system.py::TestAgentConfiguration::test_agents_have_memory PASSED [ 61%]
+tests/test_system.py::TestAgentConfiguration::test_all_agents_created PASSED [ 66%]
+tests/test_system.py::TestAgentConfiguration::test_controller_allows_delegation PASSED [ 71%]
+tests/test_system.py::TestAgentConfiguration::test_specialist_agents_no_delegation PASSED [ 76%]
+tests/test_system.py::TestTaskChain::test_analysis_depends_on_cleaning PASSED [ 80%]
+tests/test_system.py::TestTaskChain::test_orchestration_depends_on_all PASSED [ 85%]
+tests/test_system.py::TestTaskChain::test_report_depends_on_both PASSED  [ 90%]
+tests/test_system.py::TestTaskChain::test_report_task_has_output_file PASSED [ 95%]
+tests/test_system.py::TestTaskChain::test_task_count PASSED              [100%]
+
+============================== warnings summary ===============================
+tests/test_system.py: 40 warnings
+  C:\Users\Vatsal\Downloads\datasherlock\venv\Lib\site-packages\crewai\agent\core.py:331: DeprecationWarning: deprecated
+    if self.allow_code_execution:
+
+tests/test_system.py: 40 warnings
+  C:\Users\Vatsal\Downloads\datasherlock\venv\Lib\site-packages\crewai\agent\core.py:342: DeprecationWarning: deprecated
+    if self.reasoning and self.planning_config is None:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+====================== 21 passed, 80 warnings in 34.02s =======================

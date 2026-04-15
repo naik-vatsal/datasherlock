@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataSherlock — Architecture Diagram</title>
+  <style>
+    body {
+      margin: 0;
+      background: #f4f6fa;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 32px 16px 48px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    svg {
+      display: block;
+      filter: drop-shadow(0 4px 24px rgba(0,0,0,0.13));
+      background: #ffffff;
+      border-radius: 14px;
+    }
+  </style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="720" viewBox="0 0 980 720">
+
+  <!-- ── Definitions: arrowheads and gradients ── -->
+  <defs>
+    <!-- Standard arrowhead (dark blue) -->
+    <marker id="arrow-blue" markerWidth="10" markerHeight="7"
+            refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2563eb" />
+    </marker>
+    <!-- Sequential-flow arrowhead (slate) -->
+    <marker id="arrow-slate" markerWidth="10" markerHeight="7"
+            refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#475569" />
+    </marker>
+    <!-- RL curved arrowhead (purple) -->
+    <marker id="arrow-purple" markerWidth="10" markerHeight="7"
+            refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#7c3aed" />
+    </marker>
+
+    <!-- Agent box gradient (blue) -->
+    <linearGradient id="grad-agent" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <!-- Controller gradient (darker blue) -->
+    <linearGradient id="grad-controller" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#1e40af" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+    <!-- Built-in tool gradient (green) -->
+    <linearGradient id="grad-tool" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#34d399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <!-- Custom tool gradient (orange) -->
+    <linearGradient id="grad-custom" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#fb923c" />
+      <stop offset="100%" stop-color="#ea580c" />
+    </linearGradient>
+    <!-- RL box gradient (purple) -->
+    <linearGradient id="grad-rl" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#a78bfa" />
+      <stop offset="100%" stop-color="#6d28d9" />
+    </linearGradient>
+
+    <!-- Subtle background panel -->
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="125%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#00000022" />
+    </filter>
+  </defs>
+
+  <!-- ════════════════════════════════════════
+       BACKGROUND PANEL
+  ════════════════════════════════════════ -->
+  <rect width="980" height="720" rx="14" fill="#ffffff" />
+
+  <!-- Light grid -->
+  <rect width="980" height="720" rx="14" fill="url(#gridpat)" opacity="0.35" />
+
+  <!-- ════════════════════════════════════════
+       TITLE
+  ════════════════════════════════════════ -->
+  <text x="490" y="44" text-anchor="middle"
+        font-size="21" font-weight="700" fill="#1e293b"
+        font-family="'Segoe UI', Arial, sans-serif" letter-spacing="0.3">
+    DataSherlock — Multi-Agent Data Analysis Architecture
+  </text>
+  <line x1="80" y1="56" x2="900" y2="56" stroke="#e2e8f0" stroke-width="1.5" />
+
+  <!-- ════════════════════════════════════════
+       LEGEND
+  ════════════════════════════════════════ -->
+  <!-- Agent -->
+  <rect x="80" y="668" width="16" height="16" rx="4" fill="url(#grad-agent)" />
+  <text x="102" y="681" font-size="12" fill="#475569" font-family="'Segoe UI', Arial, sans-serif">Agent</text>
+  <!-- Built-in tool -->
+  <rect x="165" y="668" width="16" height="16" rx="4" fill="url(#grad-tool)" />
+  <text x="187" y="681" font-size="12" fill="#475569" font-family="'Segoe UI', Arial, sans-serif">Built-in Tool</text>
+  <!-- Custom tool -->
+  <rect x="278" y="668" width="16" height="16" rx="4" fill="url(#grad-custom)" />
+  <text x="300" y="681" font-size="12" fill="#475569" font-family="'Segoe UI', Arial, sans-serif">Custom Tool</text>
+  <!-- RL -->
+  <rect x="393" y="668" width="16" height="16" rx="4" fill="url(#grad-rl)" />
+  <text x="415" y="681" font-size="12" fill="#475569" font-family="'Segoe UI', Arial, sans-serif">RL Feedback Loop</text>
+
+  <!-- ════════════════════════════════════════
+       CONTROLLER AGENT  (top center)
+       x=340, y=80, w=300, h=70
+  ════════════════════════════════════════ -->
+  <rect x="340" y="80" width="300" height="70" rx="12"
+        fill="url(#grad-controller)" filter="url(#shadow)" />
+  <rect x="340" y="80" width="300" height="70" rx="12"
+        fill="none" stroke="#93c5fd" stroke-width="1.5" />
+  <text x="490" y="110" text-anchor="middle"
+        font-size="14" font-weight="700" fill="#ffffff"
+        font-family="'Segoe UI', Arial, sans-serif">Data Analysis Controller</text>
+  <text x="490" y="131" text-anchor="middle"
+        font-size="11" fill="#bfdbfe"
+        font-family="'Segoe UI', Arial, sans-serif">Orchestrates workflow · allow_delegation=True</text>
+
+  <!-- ════════════════════════════════════════
+       ARROWS: Controller → Specialists
+  ════════════════════════════════════════ -->
+  <!-- → Data Cleaner (center of controller bottom → top of cleaner) -->
+  <line x1="400" y1="150" x2="210" y2="228"
+        stroke="#2563eb" stroke-width="2" stroke-dasharray="6,3"
+        marker-end="url(#arrow-blue)" />
+  <!-- → Statistical Analyst -->
+  <line x1="490" y1="150" x2="490" y2="228"
+        stroke="#2563eb" stroke-width="2" stroke-dasharray="6,3"
+        marker-end="url(#arrow-blue)" />
+  <!-- → Insight Reporter -->
+  <line x1="580" y1="150" x2="770" y2="228"
+        stroke="#2563eb" stroke-width="2" stroke-dasharray="6,3"
+        marker-end="url(#arrow-blue)" />
+
+  <!-- "delegates" label on left delegation arrow -->
+  <text x="283" y="186" text-anchor="middle"
+        font-size="10" fill="#2563eb" font-style="italic"
+        font-family="'Segoe UI', Arial, sans-serif" transform="rotate(-26,283,186)">delegates</text>
+  <text x="697" y="186" text-anchor="middle"
+        font-size="10" fill="#2563eb" font-style="italic"
+        font-family="'Segoe UI', Arial, sans-serif" transform="rotate(26,697,186)">delegates</text>
+
+  <!-- ════════════════════════════════════════
+       SPECIALIST AGENTS  (row 2)
+       Data Cleaner:        x=80,  y=228, w=240
+       Statistical Analyst: x=370, y=228, w=240
+       Insight Reporter:    x=660, y=228, w=240
+  ════════════════════════════════════════ -->
+
+  <!-- ── Data Cleaner ── -->
+  <rect x="80" y="228" width="240" height="68" rx="10"
+        fill="url(#grad-agent)" filter="url(#shadow)" />
+  <rect x="80" y="228" width="240" height="68" rx="10"
+        fill="none" stroke="#93c5fd" stroke-width="1.5" />
+  <text x="200" y="257" text-anchor="middle"
+        font-size="13.5" font-weight="700" fill="#ffffff"
+        font-family="'Segoe UI', Arial, sans-serif">Data Cleaner</text>
+  <text x="200" y="276" text-anchor="middle"
+        font-size="10.5" fill="#bfdbfe"
+        font-family="'Segoe UI', Arial, sans-serif">memory=False · no delegation</text>
+
+  <!-- ── Statistical Analyst ── -->
+  <rect x="370" y="228" width="240" height="68" rx="10"
+        fill="url(#grad-agent)" filter="url(#shadow)" />
+  <rect x="370" y="228" width="240" height="68" rx="10"
+        fill="none" stroke="#93c5fd" stroke-width="1.5" />
+  <text x="490" y="257" text-anchor="middle"
+        font-size="13.5" font-weight="700" fill="#ffffff"
+        font-family="'Segoe UI', Arial, sans-serif">Statistical Analyst</text>
+  <text x="490" y="276" text-anchor="middle"
+        font-size="10.5" fill="#bfdbfe"
+        font-family="'Segoe UI', Arial, sans-serif">memory=False · no delegation</text>
+
+  <!-- ── Insight Reporter ── -->
+  <rect x="660" y="228" width="240" height="68" rx="10"
+        fill="url(#grad-agent)" filter="url(#shadow)" />
+  <rect x="660" y="228" width="240" height="68" rx="10"
+        fill="none" stroke="#93c5fd" stroke-width="1.5" />
+  <text x="780" y="257" text-anchor="middle"
+        font-size="13.5" font-weight="700" fill="#ffffff"
+        font-family="'Segoe UI', Arial, sans-serif">Insight Reporter</text>
+  <text x="780" y="276" text-anchor="middle"
+        font-size="10.5" fill="#bfdbfe"
+        font-family="'Segoe UI', Arial, sans-serif">memory=False · no delegation</text>
+
+  <!-- ════════════════════════════════════════
+       SEQUENTIAL FLOW ARROWS (Task Context Chain)
+       Cleaner → Analyst → Reporter
+  ════════════════════════════════════════ -->
+  <!-- Cleaner → Analyst -->
+  <line x1="320" y1="262" x2="368" y2="262"
+        stroke="#475569" stroke-width="2.5"
+        marker-end="url(#arrow-slate)" />
+  <!-- Analyst → Reporter -->
+  <line x1="610" y1="262" x2="658" y2="262"
+        stroke="#475569" stroke-width="2.5"
+        marker-end="url(#arrow-slate)" />
+
+  <!-- "Task Context Chain" label above the sequential arrows -->
+  <rect x="322" y="242" width="334" height="18" rx="4" fill="#f1f5f9" />
+  <text x="489" y="255" text-anchor="middle"
+        font-size="10.5" fill="#475569" font-weight="600"
+        font-family="'Segoe UI', Arial, sans-serif" letter-spacing="0.4">
+    Task Context Chain →  context passed forward
+  </text>
+
+  <!-- ════════════════════════════════════════
+       TOOL BOXES  (row 3, below each agent)
+  ════════════════════════════════════════ -->
+
+  <!-- ── Data Cleaner tools ── -->
+  <!-- FileReadTool -->
+  <rect x="80" y="336" width="148" height="34" rx="7"
+        fill="url(#grad-tool)" filter="url(#shadow)" />
+  <text x="154" y="358" text-anchor="middle"
+        font-size="11" font-weight="600" fill="#ffffff"
+        font-family="'Segoe UI', Arial, sans-serif">FileReadTool</text>
+
+  <!-- DirectCSVTool -->
+  <rect x="80" y="380" width="148" height="34" rx="7"
+        fill="url(#grad-tool)" filter="url(#shadow)" />
+  <text x="154" y="402" text-anchor="middle"
+        font-size="11" font-weight="600" fill="#ffffff"
+        font-family="'Segoe UI', Arial, sans-serif">DirectCSVTool</text>
+
+  <!-- AnomalyDetectorTool (custom — orange) -->
+  <rect x="80" y="424" width="148" height="40" rx="7"
+        fill="url(#grad-custom)" filter="url(#shadow)" />
+  <text x="154" y="441" text-anchor="middle"
+        font-size="11" font-weight="700" fill="#ffffff"
+        font-family="'Segoe UI', Arial, sans-serif">AnomalyDetector</text>
+  <text x="154" y="457" text-anchor="middle"
+        font-size="10" fill="#fff7ed"
+        font-family="'Segoe UI', Arial, sans-serif">Tool  ★ custom</text>
+
+  <!-- connector lines: cleaner agent → tools -->
+  <line x1="154" y1="296" x2="154" y2="334"
+        stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" />
+
+  <!-- ── Statistical Analyst tools ── -->
+  <!-- FileReadTool -->
+  <rect x="370" y="336" width="148" height="34" rx="7"
+        fill="url(#grad-tool)" filter="url(#shadow)" />
+  <text x="444" y="358" text-anchor="middle"
+        font-size="11" font-weight="600" fill="#ffffff"
+        font-family="'Segoe UI', Arial, sans-serif">FileReadTool</text>
+
+  <!-- DirectCSVTool -->
+  <rect x="370" y="380" width="148" height="34" rx="7"
+        fill="url(#grad-tool)" filter="url(#shadow)" />
+  <text x="444" y="402" text-anchor="middle"
+        font-size="11" font-weight="600" fill="#ffffff"
+        font-family="'Segoe UI', Arial, sans-serif">DirectCSVTool</text>
+
+  <!-- connector line: analyst agent → tools -->
+  <line x1="444" y1="296" x2="444" y2="334"
+        stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" />
+
+  <!-- ── Insight Reporter — no tools label ── -->
+  <rect x="660" y="336" width="240" height="34" rx="7"
+        fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="780" y="358" text-anchor="middle"
+        font-size="11" fill="#64748b" font-style="italic"
+        font-family="'Segoe UI', Arial, sans-serif">No tools — writes final answer directly</text>
+
+  <!-- connector line: reporter agent → label -->
+  <line x1="780" y1="296" x2="780" y2="334"
+        stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" />
+
+  <!-- ── Controller — no tools label ── -->
+  <!-- (small note below controller, above delegation arrows) -->
+  <rect x="362" y="158" width="256" height="24" rx="6"
+        fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" />
+  <text x="490" y="175" text-anchor="middle"
+        font-size="10.5" fill="#3b82f6" font-style="italic"
+        font-family="'Segoe UI', Arial, sans-serif">No tools — orchestrates via delegation only</text>
+
+  <!-- ════════════════════════════════════════
+       SECTION DIVIDER
+  ════════════════════════════════════════ -->
+  <line x1="80" y1="502" x2="900" y2="502"
+        stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6,4" />
+
+  <!-- ════════════════════════════════════════
+       RL FEEDBACK LOOP BOX  (bottom center)
+       x=305, y=518, w=370, h=100
+  ════════════════════════════════════════ -->
+  <rect x="305" y="518" width="370" height="110" rx="12"
+        fill="url(#grad-rl)" filter="url(#shadow)" />
+  <rect x="305" y="518" width="370" height="110" rx="12"
+        fill="none" stroke="#c4b5fd" stroke-width="1.5" />
+
+  <text x="490" y="548" text-anchor="middle"
+        font-size="14" font-weight="700" fill="#ffffff"
+        font-family="'Segoe UI', Arial, sans-serif">RL Feedback Loop</text>
+  <text x="490" y="568" text-anchor="middle"
+        font-size="11" fill="#ede9fe"
+        font-family="'Segoe UI', Arial, sans-serif">Scores each agent output after every run</text>
+
+  <!-- Score pills -->
+  <!-- Completeness -->
+  <rect x="318" y="580" width="104" height="22" rx="6" fill="#ffffff22" />
+  <text x="370" y="595" text-anchor="middle"
+        font-size="10.5" fill="#ede9fe"
+        font-family="'Segoe UI', Arial, sans-serif">Completeness 40%</text>
+  <!-- Specificity -->
+  <rect x="434" y="580" width="104" height="22" rx="6" fill="#ffffff22" />
+  <text x="486" y="595" text-anchor="middle"
+        font-size="10.5" fill="#ede9fe"
+        font-family="'Segoe UI', Arial, sans-serif">Specificity  30%</text>
+  <!-- Actionability -->
+  <rect x="550" y="580" width="112" height="22" rx="6" fill="#ffffff22" />
+  <text x="606" y="595" text-anchor="middle"
+        font-size="10.5" fill="#ede9fe"
+        font-family="'Segoe UI', Arial, sans-serif">Actionability 30%</text>
+
+  <text x="490" y="619" text-anchor="middle"
+        font-size="10.5" fill="#c4b5fd"
+        font-family="'Segoe UI', Arial, sans-serif">
+    Injects prompt hints into agent goals on next run · log → outputs/rl_feedback_log.json
+  </text>
+
+  <!-- ════════════════════════════════════════
+       RL CURVED FEEDBACK ARROW
+       From left side of RL box → left side of Cleaner agent
+  ════════════════════════════════════════ -->
+  <!-- Path: RL box left → curve up → Data Cleaner left side -->
+  <path d="M 305,573 C 220,573 220,262 80,262"
+        fill="none" stroke="#7c3aed" stroke-width="2.5"
+        stroke-dasharray="8,4"
+        marker-end="url(#arrow-purple)" />
+
+  <!-- Path: RL box right → curve up → Reporter right side -->
+  <path d="M 675,573 C 760,573 760,262 900,262"
+        fill="none" stroke="#7c3aed" stroke-width="2.5"
+        stroke-dasharray="8,4"
+        marker-end="url(#arrow-purple)" />
+
+  <!-- "Feedback hints" label on left RL arrow -->
+  <text x="214" y="436" text-anchor="middle"
+        font-size="10" fill="#7c3aed" font-weight="600" font-style="italic"
+        font-family="'Segoe UI', Arial, sans-serif"
+        transform="rotate(-90,214,436)">feedback hints</text>
+
+  <!-- "Feedback hints" label on right RL arrow -->
+  <text x="767" y="436" text-anchor="middle"
+        font-size="10" fill="#7c3aed" font-weight="600" font-style="italic"
+        font-family="'Segoe UI', Arial, sans-serif"
+        transform="rotate(90,767,436)">feedback hints</text>
+
+</svg>
+</body>
+</html>

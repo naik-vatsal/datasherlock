@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(venv/Scripts/python.exe -m pytest tests/ -v)",
+      "Bash(venv/Scripts/python.exe -c \"import reportlab; print\\('reportlab ok'\\)\")",
+      "Bash(venv/Scripts/python.exe -c \"import fpdf; print\\('fpdf ok'\\)\")",
+      "Bash(venv/Scripts/python.exe -c \"import weasyprint; print\\('weasyprint ok'\\)\")",
+      "Bash(venv/Scripts/python.exe -c \"import reportlab; print\\(reportlab.Version\\)\")",
+      "Bash(venv/Scripts/python.exe docs/_build_pdf.py)",
+      "Bash(venv/Scripts/python.exe -c ':*)",
+      "Bash(echo \"exit: $?\")",
+      "Bash(venv/Scripts/python.exe docs/_build_eval_pdf.py)",
+      "Bash(venv/Scripts/python.exe -)"
+    ]
+  }
+}

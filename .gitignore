@@ -1,0 +1,28 @@
+# Environment
+.env
+
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Outputs (generated at runtime)
+outputs/rl_feedback_log.json
+outputs/crew_run.log
+
+# Windows
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# VS Code
+.vscode/
+
+# ChromaDB leftover (from CSVSearchTool if used)
+chroma_db/
